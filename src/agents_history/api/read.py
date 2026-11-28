@@ -133,6 +133,16 @@ async def get_records(
     after_id: Annotated[int | None, Query(ge=0)] = None,
     limit: Annotated[int, Query(ge=1, le=1000)] = 200,
 ) -> RecordsPage:
+    """A page of a session's records in ascending id order.
+
+    `kind` filters by comma separated record kinds (agent, message, turn, command, check, event,
+    usage, handoff). A `usage` record comes from the orchestrator export and is a token count
+    (never message text): its body has a `scope` of `agent` (per pod, subagent and model),
+    `agent_summary` (per pod and subagent over its models), `turn` or `session` (the total), with
+    the token fields input_tokens, output_tokens, cache_creation_input_tokens and
+    cache_read_input_tokens; the other scopes add pod, agent_id, agent_type, model, models, turns,
+    minutes, messages, first_at, last_at or turn_id as they apply.
+    """
     if before_id is not None and after_id is not None:
         raise ApiError(400, "bad_request", "before_id and after_id cannot be combined")
     q = checked_q(q)

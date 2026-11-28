@@ -697,6 +697,7 @@
     },
     "/history/v1/sessions/{session_id}/records": {
       "get": {
+        "description": "A page of a session's records in ascending id order.\n\n`kind` filters by comma separated record kinds (agent, message, turn, command, check, event,\nusage, handoff). A `usage` record comes from the orchestrator export and is a token count\n(never message text): its body has a `scope` of `agent` (per pod, subagent and model),\n`agent_summary` (per pod and subagent over its models), `turn` or `session` (the total), with\nthe token fields input_tokens, output_tokens, cache_creation_input_tokens and\ncache_read_input_tokens; the other scopes add pod, agent_id, agent_type, model, models, turns,\nminutes, messages, first_at, last_at or turn_id as they apply.",
         "operationId": "get_records_history_v1_sessions__session_id__records_get",
         "parameters": [
           {
